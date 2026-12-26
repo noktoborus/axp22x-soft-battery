@@ -12,9 +12,6 @@
 
 #include "sb.h"
 
-/* The supply of the charger: the AC cell of the same PMIC. */
-static char *sb_supplied_from[] = { "axp22x-ac" };
-
 static const enum power_supply_property sb_props[] = {
 	POWER_SUPPLY_PROP_PRESENT,
 	POWER_SUPPLY_PROP_STATUS,
@@ -154,6 +151,7 @@ static void sb_tell_bound(struct sb *sb)
  */
 static int sb_init(struct power_supply *psy)
 {
+	static typeof(*psy->supplied_from) sb_supplied_from[] = { "axp22x-ac" };
 	struct sb *sb = power_supply_get_drvdata(psy);
 	int ret;
 
